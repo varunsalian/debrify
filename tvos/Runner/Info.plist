@@ -8,6 +8,7 @@
 	<array>
 		<string>vlc</string>
 		<string>infuse</string>
+		<string>movento</string>
 	</array>
 	<key>CFBundleDisplayName</key>
 	<string>$(DEBRIFY_APP_DISPLAY_NAME)</string>

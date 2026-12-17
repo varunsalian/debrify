@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 enum iOSExternalPlayer {
   vlc,
   infuse,
+  movento,
   outplayer,
   nplayer,
   playerXtreme,
@@ -20,6 +21,8 @@ extension iOSExternalPlayerExtension on iOSExternalPlayer {
         return 'VLC';
       case iOSExternalPlayer.infuse:
         return 'Infuse';
+      case iOSExternalPlayer.movento:
+        return 'Movento';
       case iOSExternalPlayer.outplayer:
         return 'Outplayer';
       case iOSExternalPlayer.nplayer:
@@ -40,6 +43,8 @@ extension iOSExternalPlayerExtension on iOSExternalPlayer {
         return 'Free, open-source media player';
       case iOSExternalPlayer.infuse:
         return 'Premium player with streaming support';
+      case iOSExternalPlayer.movento:
+        return '4K MKV and Dolby Vision player';
       case iOSExternalPlayer.outplayer:
         return 'Feature-rich video player';
       case iOSExternalPlayer.nplayer:
@@ -60,6 +65,7 @@ extension iOSExternalPlayerExtension on iOSExternalPlayer {
     switch (this) {
       case iOSExternalPlayer.vlc:
       case iOSExternalPlayer.infuse:
+      case iOSExternalPlayer.movento:
       case iOSExternalPlayer.customScheme:
         return true;
       case iOSExternalPlayer.outplayer:
@@ -78,6 +84,8 @@ extension iOSExternalPlayerExtension on iOSExternalPlayer {
         return 'vlc://';
       case iOSExternalPlayer.infuse:
         return 'infuse://';
+      case iOSExternalPlayer.movento:
+        return 'movento://';
       case iOSExternalPlayer.outplayer:
         return 'outplayer://';
       case iOSExternalPlayer.nplayer:
@@ -96,6 +104,7 @@ extension iOSExternalPlayerExtension on iOSExternalPlayer {
   /// Different players have different URL formats:
   /// - VLC: vlc://http://video.url
   /// - Infuse: infuse://x-callback-url/play?url=http://video.url
+  /// - Movento: movento://x-callback-url/play?url=http://video.url
   /// - Outplayer: outplayer://http://video.url
   /// - nPlayer: nplayer-http://video.url (replaces http:// with nplayer-)
   /// - PlayerXtreme: playerxtreme://http://video.url
@@ -110,6 +119,11 @@ extension iOSExternalPlayerExtension on iOSExternalPlayer {
         // Infuse format: infuse://x-callback-url/play?url=<encoded_url>
         final encodedUrl = Uri.encodeComponent(videoUrl);
         return 'infuse://x-callback-url/play?url=$encodedUrl';
+
+      case iOSExternalPlayer.movento:
+        // Movento format: movento://x-callback-url/play?url=<encoded_url>
+        final encodedUrl = Uri.encodeComponent(videoUrl);
+        return 'movento://x-callback-url/play?url=$encodedUrl';
 
       case iOSExternalPlayer.outplayer:
         // Outplayer format: outplayer://http://example.com/video.mp4
@@ -145,6 +159,8 @@ extension iOSExternalPlayerExtension on iOSExternalPlayer {
         return Icons.play_circle_filled_rounded;
       case iOSExternalPlayer.infuse:
         return Icons.smart_display_rounded;
+      case iOSExternalPlayer.movento:
+        return Icons.movie_rounded;
       case iOSExternalPlayer.outplayer:
         return Icons.ondemand_video_rounded;
       case iOSExternalPlayer.nplayer:
@@ -165,6 +181,8 @@ extension iOSExternalPlayerExtension on iOSExternalPlayer {
         return 'vlc';
       case iOSExternalPlayer.infuse:
         return 'infuse';
+      case iOSExternalPlayer.movento:
+        return 'movento';
       case iOSExternalPlayer.outplayer:
         return 'outplayer';
       case iOSExternalPlayer.nplayer:
@@ -185,6 +203,8 @@ extension iOSExternalPlayerExtension on iOSExternalPlayer {
         return iOSExternalPlayer.vlc;
       case 'infuse':
         return iOSExternalPlayer.infuse;
+      case 'movento':
+        return iOSExternalPlayer.movento;
       case 'outplayer':
         return iOSExternalPlayer.outplayer;
       case 'nplayer':
